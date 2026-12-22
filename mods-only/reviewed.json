@@ -1,5 +1,10 @@
 {
-  "plugins/vise-menu/src": "db58d1974825758dcd3985da04b36edaa4070497",
-  "plugins/vise-menu/tests": "92bd1f004ee3d6539a51027dac3398304cae5977",
-  "plugins/vise-menu/CMakeLists.txt": "5ac715e3899001e46ca7c5fca1d942f94cebdd15"
+  "plugins/vise-menu/CMakeLists.txt": "228bf232c0cf6706534a6f5849ffe4fbe6f5308a",
+  "plugins/vise-menu/src": "49a39d7164640dac9ceef55d6b8d8a4b1aff47b5",
+  "plugins/vise-menu/tests": "aa24f05f9e957f070109ac29500c240aca84869a",
+  "plugins/scarlett_image.cpp": "4a37af388cb452e38fed2af97127d9bc5b163d29",
+  "plugins/scarlett_image.hpp": "a44fe62e7b7ab283e2ee9aa42a473a3493a74a03",
+  "core/src/dx12_imgui_overlay.cpp": "0dd962c006c8b2d691591af163f412f4a75c4581",
+  "core/include/vise/dx12_imgui_overlay.hpp": "8c31460f0103574f6711f8c1da65affb092cbf21",
+  "sdk/include/vise.h": "3959f6662947770cf4b6518372963422d97d2045"
 }
