@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 
+message(FATAL_ERROR "This fork's main branch contains the review overlay, not a patched checkout. See README.md and mods-only/apply.py; use the upstream checkout built by the workflow.")
+
 project(VISE VERSION 0.1.0 LANGUAGES C CXX)
 
 # Embedded in the runtime and compared with GitHub releases/latest.

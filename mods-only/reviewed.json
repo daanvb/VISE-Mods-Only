@@ -1,0 +1,5 @@
+{
+  "plugins/vise-menu/src": "db58d1974825758dcd3985da04b36edaa4070497",
+  "plugins/vise-menu/tests": "92bd1f004ee3d6539a51027dac3398304cae5977",
+  "plugins/vise-menu/CMakeLists.txt": "5ac715e3899001e46ca7c5fca1d942f94cebdd15"
+}

@@ -1,0 +1,119 @@
+name: Mods-only upstream sync and build
+
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['mods-only/**', '.github/workflows/mods-only.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mods-only-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'daanvb/VISE-Mods-Only' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      upstream: ${{ steps.sync.outputs.upstream }}
+      tag: ${{ steps.sync.outputs.tag }}
+      build: ${{ steps.sync.outputs.build }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          fetch-depth: 0
+      - name: Fast-forward clean upstream mirror
+        id: sync
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags https://github.com/letilav0/VISE.git refs/heads/main
+          upstream=$(git rev-parse FETCH_HEAD)
+          git push origin "$upstream:refs/heads/upstream-main"
+          tag="mods-only-${upstream:0:12}-${GITHUB_SHA:0:12}"
+          echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "Already built and published $tag"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: sync
+    if: needs.sync.outputs.build == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          repository: letilav0/VISE
+          ref: ${{ needs.sync.outputs.upstream }}
+          path: upstream
+          persist-credentials: false
+      - name: Apply reviewed restrictions (fail closed)
+        run: python mods-only/apply.py upstream
+      - name: Configure
+        run: cmake -S upstream -B build -G "Visual Studio 17 2022" -A x64 -DVISE_BUILD_HOSTS=ON -DVISE_BUILD_PLUGINS=ON -DVISE_BUILD_MENU_PLUGIN=ON -DVISE_BUILD_LUAU_PLUGIN=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
+      - name: Build replacement menu and offline test
+        run: cmake --build build --config Release --target vise_menu_asi vise_menu_offline_smoke --parallel 4
+      - name: Offline plugin smoke test
+        run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_plugin_smoke$" --output-on-failure --no-tests=error
+      - name: Stage only the replacement menu
+        shell: pwsh
+        env:
+          UPSTREAM: ${{ needs.sync.outputs.upstream }}
+          OVERLAY: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item -LiteralPath build/plugins/vise-menu/Release/vise-menu.asi -Destination dist/vise-menu.asi
+          Copy-Item -LiteralPath upstream/LICENSE -Destination dist/LICENSE
+          $hash = (Get-FileHash dist/vise-menu.asi -Algorithm SHA256).Hash.ToLowerInvariant()
+          "SHA256: $hash`nUpstream: $env:UPSTREAM`nOverlay: $env:OVERLAY`nOffline smoke passed; in-game validation pending." | Set-Content dist/build-info.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vise-menu-mods-only
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    needs: [sync, build]
+    if: needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vise-menu-mods-only
+          path: dist
+      - name: Publish tested replacement as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.sync.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/vise-menu.asi
+          gh release create "$TAG" dist/vise-menu.asi dist/build-info.txt dist/LICENSE \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title "VISE Mods Only ($TAG)" \
+            --notes "Replacement vise-menu.asi only. Offline smoke test passed; in-game testing still required. Back up the original before replacing it."
