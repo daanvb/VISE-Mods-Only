@@ -54,7 +54,7 @@ jobs:
     needs: sync
     if: needs.sync.outputs.build == 'true'
     runs-on: windows-2022
-    timeout-minutes: 35
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
@@ -70,23 +70,44 @@ jobs:
       - name: Apply reviewed restrictions (fail closed)
         run: python mods-only/apply.py upstream
       - name: Configure
-        run: cmake -S upstream -B build -G "Visual Studio 17 2022" -A x64 -DVISE_BUILD_HOSTS=ON -DVISE_BUILD_PLUGINS=ON -DVISE_BUILD_MENU_PLUGIN=ON -DVISE_BUILD_LUAU_PLUGIN=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
-      - name: Build replacement menu and offline test
-        run: cmake --build build --config Release --target vise_menu_asi vise_menu_offline_smoke --parallel 4
-      - name: Offline plugin smoke test
+        run: cmake -S upstream -B build -G "Visual Studio 17 2022" -A x64 -DVISE_BUILD_HOSTS=ON -DVISE_BUILD_PLUGINS=ON -DVISE_BUILD_MENU_PLUGIN=ON -DVISE_BUILD_ADAPTERS=ON -DVISE_BUILD_LUAU_PLUGIN=ON -DVISE_BUILD_LUAU_TESTS=ON -DVISE_BUILD_VFS_PLUGIN=ON -DVISE_BUILD_MNK_PLUGIN=ON -DVISE_BUILD_TEXTURES_PLUGIN=ON -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
+      - name: Build restricted menu and approved runtime components
+        run: >-
+          cmake --build build --config Release --parallel 4 --target
+          vise_menu_asi vise_menu_offline_smoke
+          vise_core_dll vise_compat_vicehook vise_adapter_xinput1_4
+          vise_luau_plugin vise_mnk_asi vise_vfs_asi vise_textures_asi
+      - name: Build selected offline regression tests
+        run: >-
+          cmake --build build --config Release --parallel 4 --target
+          vise_phone_comms_tests vise_log_writer_tests
+          vise_game_ui_tests vise_save_blob_tests vise_gps_route_tests
+          vise_compat_layer_tests vise_compat_stress_tests vise_keyboard_poll_tests
+          vise_vicehook_0170_tests vise_vicehook_0200_tests
+          vise_xinput_proxy_tests vise_xinput_orig_chain_tests
+          vise_xinput_reentrant_chain_tests vise_xinput_pad_merge_tests
+          vise_adapter_boot_tests
+          vise_luau_ecosystem_tests vise_mnk_tests vise_mnk_offline_smoke
+          vise_mnk_xinput_bridge_tests vise_vfs_tests vise_vfs_offline_smoke
+          vise_textures_tests vise_textures_standby_tests vise_textures_offline_smoke
+      - name: Offline menu smoke test (trainer tests intentionally excluded)
         run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_plugin_smoke$" --output-on-failure --no-tests=error
-      - name: Stage only the replacement menu
-        shell: pwsh
+      - name: Offline core and ViceHook regression tests
+        run: >-
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          -R "^vise[.](core[.](phone_comms|log_writer)|offline[.]core[.](game_ui|save_blob|gps_route)|compat[.].*|adapter[.]xinput_.*|offline[.]adapter_boot)$"
+      - name: Offline mod loader, script bridge and optional plugin tests
+        run: >-
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke)|textures_(unit|standby|plugin_smoke))$"
+      - name: Package standalone menu and matched runtime (explicit allowlist)
         env:
           UPSTREAM: ${{ needs.sync.outputs.upstream }}
           OVERLAY: ${{ github.sha }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          New-Item -ItemType Directory -Path dist | Out-Null
-          Copy-Item -LiteralPath build/plugins/vise-menu/Release/vise-menu.asi -Destination dist/vise-menu.asi
-          Copy-Item -LiteralPath upstream/LICENSE -Destination dist/LICENSE
-          $hash = (Get-FileHash dist/vise-menu.asi -Algorithm SHA256).Hash.ToLowerInvariant()
-          "SHA256: $hash`nUpstream: $env:UPSTREAM`nOverlay: $env:OVERLAY`nOffline smoke passed; in-game validation pending." | Set-Content dist/build-info.txt
+        run: >-
+          python mods-only/package_runtime.py
+          --upstream upstream --build build --dist dist
+          --upstream-sha "$env:UPSTREAM" --overlay-sha "$env:OVERLAY"
       - uses: actions/upload-artifact@v4
         with:
           name: vise-menu-mods-only
@@ -113,7 +134,8 @@ jobs:
         run: |
           set -euo pipefail
           test -s dist/vise-menu.asi
-          gh release create "$TAG" dist/vise-menu.asi dist/build-info.txt dist/LICENSE \
+          test -s dist/VISE-Mods-Only-Runtime-windows-x64.zip
+          gh release create "$TAG" dist/vise-menu.asi dist/VISE-Mods-Only-Runtime-windows-x64.zip dist/build-info.txt dist/LICENSE \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --prerelease --title "VISE Mods Only ($TAG)" \
-            --notes "Replacement vise-menu.asi only. Offline smoke test passed; in-game testing still required. Back up the original before replacing it."
+            --notes "Standalone restricted vise-menu.asi plus optional matched upstream runtime ZIP. Selected offline tests passed; in-game testing still required. No Kerosene, console, examples or automatic installation. Back up files before updating."

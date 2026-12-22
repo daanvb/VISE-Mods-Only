@@ -2,7 +2,7 @@
 
 Unofficial, MIT-licensed fork of [letilav0/VISE](https://github.com/letilav0/VISE) for using the in-game menu to manage third-party mods without built-in trainer features.
 
-**Experimental: first Windows build and in-game validation required.** Do not install a stock trainer binary from upstream expecting mods-only behavior.
+**Experimental: Windows offline tests are required for publication; in-game validation remains necessary.** Do not install a stock trainer binary from upstream expecting mods-only behavior.
 
 ## What is enabled
 
@@ -25,11 +25,23 @@ This does not inspect or restrict third-party scripts, other ASIs, VicePatch, or
 
 Updates to VODKA/VISE may replace the ASI; check afterwards.
 
+## Optional matched runtime bundle
+
+The standalone **vise-menu.asi** remains available if you only want a mod menu update. Starting with the expanded builds, releases also include **VISE-Mods-Only-Runtime-windows-x64.zip**, compiled from the same exact reviewed upstream revision.
+
+- `runtime/`: updated VISE Core, ViceHook compatibility DLL, Luau runtime, the restricted menu, matching native profiles, shared Luau modules and official locale packs.
+- `optional/plugins/`: VFS, mouse/keyboard and texture-loader fixes, only for plugins you already use.
+- `optional/loader/`: VISE's own XInput proxy, for an existing compatible VISE proxy installation only.
+
+Extract the ZIP into a staging folder first. Back up your current VISE files and saves and replace the matched runtime components together, preserving your configuration, custom scripts and existing proxy chain. Merge profiles, language packs and shared modules selectively. Do not enable optional plugins just because they are available. Each archive has a file-level SHA-256 manifest and an installation README.
+
+The runtime bundle intentionally excludes Kerosene, the console, example/auto-running scripts, launcher configuration, and any stock trainer binary. It does not include or change the separate VicePatch.dll. The upstream core and optional plugins retain their mod APIs; third-party mods can change game behavior when they use those APIs. No automatic installation is performed.
+
 ## Upstream tracking
 
-`upstream-main` is a clean, fast-forward-only mirror of upstream's actual default branch, `main`. The fork's default `main` holds the reviewed overlay and automation, not a stock build. The workflow checks daily at 03:37 UTC and on demand. It builds only the replacement menu from the exact current upstream commit with the reviewed overlay, runs the Windows offline plugin smoke test, and publishes a prerelease on success.
+`upstream-main` is a clean, fast-forward-only mirror of upstream's actual default branch, `main`. The fork's default `main` holds the reviewed overlay and automation, not a stock build. The workflow checks daily at 03:37 UTC and on demand. It builds the replacement menu and matched runtime from the exact current upstream commit with the reviewed overlay. The workflow runs selected offline menu, core, ViceHook, Luau, adapter and optional plugin regression tests before packaging and publishing a prerelease. Stock trainer behavior tests are intentionally not run against the restricted menu.
 
-If the menu source, tests or menu build configuration changes upstream, the build fails closed and **no new binary is published** until the changes and overlay are reviewed. The mirror can still advance. See the Actions logs for review-required failures. This is intentional; automatically restoring trainer paths is worse than missing an update.
+If the reviewed menu/runtime source, tests or build configuration changes upstream, the build fails closed and **no new binary is published** until the changes and overlay are reviewed. The mirror can still advance. See the Actions logs for review-required failures. This is intentional; automatically restoring trainer paths is worse than missing an update.
 
 Developers: use a clean checkout of the audited upstream commit, then run `python mods-only/apply.py PATH_TO_UPSTREAM` from this fork. Configure and build the patched checkout using the workflow commands. Direct CMake builds of this fork are blocked to avoid accidentally building the stock trainer.
 
