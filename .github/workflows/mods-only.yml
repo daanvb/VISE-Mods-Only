@@ -83,19 +83,21 @@ jobs:
           vise_phone_comms_tests vise_log_writer_tests
           vise_game_ui_tests vise_save_blob_tests vise_gps_route_tests
           vise_compat_layer_tests vise_compat_stress_tests vise_keyboard_poll_tests
-          vise_vicehook_0170_tests vise_vicehook_0200_tests
+          vise_vicehook_0170_tests vise_vicehook_0200_tests vise_vicehook_0300_tests
+          vise_menu_portable_tests vise_offline_core_tests
+          vise_frame_gen_compat_tests vise_dx12_imgui_overlay_tests
           vise_xinput_proxy_tests vise_xinput_orig_chain_tests
           vise_xinput_reentrant_chain_tests vise_xinput_pad_merge_tests
           vise_adapter_boot_tests
           vise_luau_ecosystem_tests vise_mnk_tests vise_mnk_offline_smoke
           vise_mnk_xinput_bridge_tests vise_vfs_tests vise_vfs_offline_smoke
           vise_textures_tests vise_textures_standby_tests vise_textures_offline_smoke
-      - name: Offline menu smoke test (trainer tests intentionally excluded)
-        run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_plugin_smoke$" --output-on-failure --no-tests=error
+      - name: Offline restricted menu smoke and portable UI tests
+        run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_(plugin_smoke|portable_unit)$" --output-on-failure --no-tests=error
       - name: Offline core and ViceHook regression tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.](core[.](phone_comms|log_writer)|offline[.]core[.](game_ui|save_blob|gps_route)|compat[.].*|adapter[.]xinput_.*|offline[.]adapter_boot)$"
+          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
       - name: Offline mod loader, script bridge and optional plugin tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error

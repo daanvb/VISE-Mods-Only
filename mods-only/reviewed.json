@@ -1,16 +1,16 @@
 {
   "plugins/vise-menu/CMakeLists.txt": "228bf232c0cf6706534a6f5849ffe4fbe6f5308a",
-  "plugins/vise-menu/src": "49a39d7164640dac9ceef55d6b8d8a4b1aff47b5",
-  "plugins/vise-menu/tests": "aa24f05f9e957f070109ac29500c240aca84869a",
+  "plugins/vise-menu/src": "efeafce795924669167cc372a9b90cf72197847c",
+  "plugins/vise-menu/tests": "70e8704a007a982e38cb02c6378df218d1412a20",
   "plugins/scarlett_image.cpp": "4a37af388cb452e38fed2af97127d9bc5b163d29",
   "plugins/scarlett_image.hpp": "a44fe62e7b7ab283e2ee9aa42a473a3493a74a03",
   "core/src/dx12_imgui_overlay.cpp": "0dd962c006c8b2d691591af163f412f4a75c4581",
   "core/include/vise/dx12_imgui_overlay.hpp": "8c31460f0103574f6711f8c1da65affb092cbf21",
   "sdk/include/vise.h": "3959f6662947770cf4b6518372963422d97d2045",
-  "CMakeLists.txt": "9c5b417e2f4721a488ec946a5cf8f864ef9387db",
-  "core": "5fde2093f77d974504072cb289d3ac00eeef25e2",
-  "compat": "303025304a1ba15279cd9ea7b006dfa985be0283",
-  "sdk": "3a3e13e48d875516fd003f1be2aabc5f6f213c6f",
+  "CMakeLists.txt": "45f86cbabb2ec0cc073cbf7c506fc19026fd3f58",
+  "core": "0660a52bc44884fc835499ae3bbd08d4e2f92255",
+  "compat": "68f25cd4986f094ca147c0c32d2a42763ef31708",
+  "sdk": "5a1307859d61d60025f90c18059395ed25350a36",
   "adapters/xinput1_4": "9fff91e2a8f602c5ffd4011e1fc452020929d0fa",
   "plugins/luau": "8ab4b9dcd80eb8e4cb01b0a9ba4815f5d9580069",
   "plugins/vise-mnk": "ec596534400a58b69fb96b902b067a9c5a2296e5",
@@ -19,5 +19,6 @@
   "scripts/lib": "cb2fe6e9b522f7030e2e68359cefafd32b11072c",
   "profiles": "453c79e84e1e90001cbb58264448c9a01aabd141",
   "plugins/CMakeLists.txt": "5d15baca39a316f58623fddf826b4104359e6d97",
-  "cmake": "ca948234288c03351b5c8c95666f5c5302e0343a"
+  "cmake": "ca948234288c03351b5c8c95666f5c5302e0343a",
+  "hosts/test-host": "fd49ddd38dcb58469829cf15028907ad4395bfed"
 }
