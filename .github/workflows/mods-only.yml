@@ -88,7 +88,7 @@ jobs:
           vise_frame_gen_compat_tests vise_dx12_imgui_overlay_tests
           vise_ped_spawn_tests vise_object_spawn_tests vise_native_items_preload_tests
           vise_native_store_tests vise_sorted_table_tests vise_store_redirect_tests
-          vise_core_config_tests
+          vise_core_config_tests vise_update_reminder_tests
           vise_xinput_proxy_tests vise_xinput_orig_chain_tests
           vise_xinput_reentrant_chain_tests vise_xinput_pad_merge_tests
           vise_adapter_boot_tests
@@ -101,7 +101,7 @@ jobs:
       - name: Offline core and ViceHook regression tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat|ped_spawn|object_spawn|native_items_preload|native_store|native_store_mismatch)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi|sorted_table|store_redirect|config)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
+          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat|ped_spawn|object_spawn|native_items_preload|native_store|native_store_mismatch|update_reminder)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi|sorted_table|store_redirect|config)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
       - name: Offline mod loader, script bridge and optional plugin tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
