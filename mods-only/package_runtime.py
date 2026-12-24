@@ -78,7 +78,12 @@ Merge only the matching upstream profiles, shared libraries and locale files;
 keep custom files and back up any locally modified shared modules.
 
 Only update optional/plugins entries that you already use. Do not enable
-additional plugins merely because they are provided. Update optional/loader
+additional plugins merely because they are provided. New declarative XML/PSIN
+patch discovery in optional vise-vfs is off by default; only opt in with
+[vfs] enable_xml_patches = true in your existing vise-vfs.ini if you want it.
+Invalid preset manifests or state block XML patch application until repaired.
+The loader can also recognize installed DLLs importing ViceHook; keep only
+trusted intended mods in your plugin directories. Update optional/loader
 only if your existing xinput1_4.dll is VISE's own compatible proxy; preserve
 any VODKA or third-party proxy and chain configuration. This is not a full
 launcher installer and does not replace VicePatch.dll or the game executable.

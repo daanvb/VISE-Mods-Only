@@ -1,0 +1,19 @@
+{
+  "plugins/vise-vfs/src/vfs_config.hpp": {
+    "    bool enable_xml_patches = true;": "    // New declarative tuning patches require explicit opt-in in Mods Only.\n    bool enable_xml_patches = false;"
+  },
+  "plugins/vise-vfs/src/xml_patch_store.hpp": {
+    "        if (std::filesystem::is_directory(scan_root, ec) && !ec) {\n            std::vector<std::pair<std::string, std::filesystem::path>> found;": "        if (std::filesystem::is_directory(scan_root, ec) && !ec) {\n            // A malformed manifest/state must not turn an inactive preset into a standalone patch.\n            if (!presets_ready || !presets.last_error().empty()) {\n                ++stats.errors;\n                push_message(stats, \"XML patches skipped: preset discovery/state invalid: \" + presets.last_error());\n                publish_scan(scan_root, stats, {}, {});\n                return stats;\n            }\n            std::vector<std::pair<std::string, std::filesystem::path>> found;"
+  },
+  "plugins/vise-vfs/src/xml_preset_registry.hpp": {
+    "            if (!detail::is_slug(entry.first) || entry.second.type != detail::JsonValue::Type::Bool) {\n                continue;\n            }": "            if (!detail::is_slug(entry.first) || entry.second.type != detail::JsonValue::Type::Bool) {\n                last_error_ = \"invalid preset state entry\";\n                return;\n            }"
+  },
+  "plugins/vise-vfs/src/plugin_entry.cpp": {
+    "    clear_preset_menu_toggles(rt);\n    if (!rt.preset_registry.scan(rt.mods_dir)) {": "    clear_preset_menu_toggles(rt);\n    if (!rt.config.enable_xml_patches) return;\n    if (!rt.preset_registry.scan(rt.mods_dir)) {",
+    "                std::string(\"[vise-vfs] preset discovery: \") + rt.preset_registry.last_error());\n    }\n    for (const auto& preset": "                std::string(\"[vise-vfs] preset discovery: \") + rt.preset_registry.last_error());\n        return;\n    }\n    for (const auto& preset"
+  },
+  "plugins/vise-vfs/tests/vfs_tests.cpp": {
+    "    check(cfg.enable_xml_patches, \"xml patches default on when omitted\");": "    check(!defaults.enable_xml_patches && !cfg.enable_xml_patches, \"xml patches require explicit opt-in\");\n    check(vise_vfs::parse_config_text(\"[vfs]\\nenable_xml_patches = true\\n\").enable_xml_patches,\n          \"xml patches can be explicitly enabled\");",
+    "    check(store.copy_patches(\"common:/data/loose.meta\", docs, raws, generation) && docs.size() == 1u,\n          \"standalone patch contributes its document\");": "    check(store.copy_patches(\"common:/data/loose.meta\", docs, raws, generation) && docs.size() == 1u,\n          \"standalone patch contributes its document\");\n\n    // Invalid state must not silently re-enable a preset on rescan.\n    std::ofstream(tmp / \".vise_presets.json\") << \"{\\\"schema\\\":\\\"vise.xml_preset_state.v1\\\",\\\"enabled\\\":{\\\"off-preset\\\":\\\"bad\\\"}}\";\n    auto invalid = store.scan(tmp);\n    check(invalid.errors > 0u && !store.has_patches(), \"invalid preset state blocks XML patch application\");\n    std::filesystem::remove(tmp / \".vise_presets.json\", ec);\n    std::ofstream(tmp / \"patches\" / \"off-preset\" / \"preset.json\") << \"invalid\";\n    invalid = store.scan(tmp);\n    check(invalid.errors > 0u && !store.has_patches(), \"invalid preset manifest cannot activate an unowned patch\");"
+  }
+}

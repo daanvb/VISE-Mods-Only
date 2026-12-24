@@ -86,22 +86,26 @@ jobs:
           vise_vicehook_0170_tests vise_vicehook_0200_tests vise_vicehook_0300_tests
           vise_menu_portable_tests vise_offline_core_tests
           vise_frame_gen_compat_tests vise_dx12_imgui_overlay_tests
+          vise_ped_spawn_tests vise_object_spawn_tests vise_native_items_preload_tests
+          vise_native_store_tests vise_sorted_table_tests vise_store_redirect_tests
+          vise_core_config_tests
           vise_xinput_proxy_tests vise_xinput_orig_chain_tests
           vise_xinput_reentrant_chain_tests vise_xinput_pad_merge_tests
           vise_adapter_boot_tests
           vise_luau_ecosystem_tests vise_mnk_tests vise_mnk_offline_smoke
           vise_mnk_xinput_bridge_tests vise_vfs_tests vise_vfs_offline_smoke
+          vise_vfs_xml_patch_tests vise_vfs_psin_transcoder_tests vise_vfs_xml_preset_tests
           vise_textures_tests vise_textures_standby_tests vise_textures_offline_smoke
       - name: Offline restricted menu smoke and portable UI tests
-        run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_(plugin_smoke|portable_unit)$" --output-on-failure --no-tests=error
+        run: ctest --test-dir build -C Release -R "^vise[.]offline[.]menu_(plugin_smoke|portable_unit|implicit_detach)$" --output-on-failure --no-tests=error
       - name: Offline core and ViceHook regression tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
+          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat|ped_spawn|object_spawn|native_items_preload|native_store|native_store_mismatch)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi|sorted_table|store_redirect|config)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
       - name: Offline mod loader, script bridge and optional plugin tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke)|textures_(unit|standby|plugin_smoke))$"
+          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke|xml_patch|psin_transcoder|xml_preset)|textures_(unit|standby|plugin_smoke))$"
       - name: Package standalone menu and matched runtime (explicit allowlist)
         env:
           UPSTREAM: ${{ needs.sync.outputs.upstream }}
