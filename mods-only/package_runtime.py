@@ -82,14 +82,17 @@ additional plugins merely because they are provided. New declarative XML/PSIN
 patch discovery in optional vise-vfs is off by default; only opt in with
 [vfs] enable_xml_patches = true in your existing vise-vfs.ini if you want it.
 Invalid preset manifests or state block XML patch application until repaired.
-The loader can also recognize installed DLLs importing ViceHook; keep only
-trusted intended mods in your plugin directories. Update optional/loader
+The loader can also recognize installed DLLs importing ViceHook. With plugin
+watch disabled, installed .asi plugins exporting vise_plugin_start_early may
+start before normal plugin init (including optional vise-textures, which still
+stands by without texture files). Certain other supported runners also scan
+their mods folder for ASIs. Keep only trusted intended mods in those directories. Update optional/loader
 only if your existing xinput1_4.dll is VISE's own compatible proxy; preserve
 any VODKA or third-party proxy and chain configuration. This is not a full
 launcher installer and does not replace VicePatch.dll or the game executable.
 
-No Kerosene, console, example mods, trainer UI, new auto-running scripts or
-launcher config is included. Stock core and optional plugins expose mod APIs
+No Kerosene, console, example mods, trainer UI, new auto-running scripts,
+VISE Manager desktop app/updater or launcher config is included. Stock core and optional plugins expose mod APIs
 and may change game behavior when explicitly used by mods. Existing mods
 remain your responsibility. Offline CI tests passed; in-game validation
 is still required. Nothing is installed automatically.

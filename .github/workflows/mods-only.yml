@@ -87,6 +87,9 @@ jobs:
           vise_menu_portable_tests vise_offline_core_tests
           vise_frame_gen_compat_tests vise_dx12_imgui_overlay_tests
           vise_ped_spawn_tests vise_object_spawn_tests vise_native_items_preload_tests
+          vise_tracked_spawn_tests vise_vehicle_part_params_tests vise_replaced_arrays_tests
+          vise_unicode_glyph_atlas_tests vise_item_catalog_tests vise_core_reliability_tests
+          vise_mapped_image_tests
           vise_native_store_tests vise_sorted_table_tests vise_store_redirect_tests
           vise_core_config_tests vise_update_reminder_tests
           vise_xinput_proxy_tests vise_xinput_orig_chain_tests
@@ -101,11 +104,11 @@ jobs:
       - name: Offline core and ViceHook regression tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat|ped_spawn|object_spawn|native_items_preload|native_store|native_store_mismatch|update_reminder)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi|sorted_table|store_redirect|config)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
+          -R "^vise[.](core[.](phone_comms|log_writer|frame_gen_compat|ped_spawn|object_spawn|tracked_spawn|vehicle_part_params|replaced_arrays|unicode_glyph_atlas|item_catalog|reliability|kelvaroq_image_hint|native_items_preload|native_store|native_store_mismatch|update_reminder)|offline[.]core[.](game_ui|save_blob|gps_route|pause_menu_abi|sorted_table|store_redirect|config)|compat[.].*|adapter[.]xinput_.*|offline[.](adapter_boot|dx12_imgui_overlay))$"
       - name: Offline mod loader, script bridge and optional plugin tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke|xml_patch|psin_transcoder|xml_preset)|textures_(unit|standby|plugin_smoke))$"
+          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|storage|input|gameui_atlas|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke|xml_patch|psin_transcoder|xml_preset)|textures_(unit|standby|plugin_smoke))$"
       - name: Package standalone menu and matched runtime (explicit allowlist)
         env:
           UPSTREAM: ${{ needs.sync.outputs.upstream }}
