@@ -81,7 +81,11 @@ Only update optional/plugins entries that you already use. Do not enable
 additional plugins merely because they are provided. New declarative XML/PSIN
 patch discovery in optional vise-vfs is off by default; only opt in with
 [vfs] enable_xml_patches = true in your existing vise-vfs.ini if you want it.
-Invalid preset manifests or state block XML patch application until repaired.
+Invalid preset manifests or state (including package presets) block XML patch
+application until repaired. New package VFS assets also require an explicit
+[vfs] enable_package_assets = true. Optional vise-textures can discover .dgtex
+files in active, validated mod packages; disable any package you do not intend
+to use. Existing loose texture mods still work.
 The loader can also recognize installed DLLs importing ViceHook. With plugin
 watch disabled, installed .asi plugins exporting vise_plugin_start_early may
 start before normal plugin init (including optional vise-textures, which still
@@ -92,7 +96,10 @@ any VODKA or third-party proxy and chain configuration. This is not a full
 launcher installer and does not replace VicePatch.dll or the game executable.
 
 No Kerosene, console, example mods, trainer UI, new auto-running scripts,
-VISE Manager desktop app/updater or launcher config is included. Stock core and optional plugins expose mod APIs
+VISE Manager desktop app/updater or launcher config is included. The new core skip_intro_videos setting defaults off; no trainer control pipe or
+generic row-action/state API is enabled. Frame-gen safe mode can now route
+third-party HUD drawing through the external menu overlay (requires matched
+core and menu). Stock core and optional plugins expose mod APIs
 and may change game behavior when explicitly used by mods. Existing mods
 remain your responsibility. Offline CI tests passed; in-game validation
 is still required. Nothing is installed automatically.
