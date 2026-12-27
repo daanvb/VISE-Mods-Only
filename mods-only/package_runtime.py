@@ -86,6 +86,13 @@ application until repaired. New package VFS assets also require an explicit
 [vfs] enable_package_assets = true. Optional vise-textures can discover .dgtex
 files in active, validated mod packages; disable any package you do not intend
 to use. Existing loose texture mods still work.
+New automatic declarative modshop and timecycle startup changes are off by
+default. Opt in separately in vise.ini under [vise] only if desired:
+enable_declarative_modshop = true
+enable_declarative_timecycle = true
+The scripting APIs remain available for third-party mods; no presets are
+included. Timecycle discovery ignores hidden loose files and invalid/disabled
+packages.
 The loader can also recognize installed DLLs importing ViceHook. With plugin
 watch disabled, installed .asi plugins exporting vise_plugin_start_early may
 start before normal plugin init (including optional vise-textures, which still
@@ -97,7 +104,8 @@ launcher installer and does not replace VicePatch.dll or the game executable.
 
 No Kerosene, console, example mods, trainer UI, new auto-running scripts,
 VISE Manager desktop app/updater or launcher config is included. The new core skip_intro_videos setting defaults off; no trainer control pipe or
-generic row-action/state API is enabled. Frame-gen safe mode can now route
+generic row-action/state API is enabled. The stock full gameplay input lock
+is disabled; the menu only suppresses overlapping navigation controls while open. Frame-gen safe mode can now route
 third-party HUD drawing through the external menu overlay (requires matched
 core and menu). Stock core and optional plugins expose mod APIs
 and may change game behavior when explicitly used by mods. Existing mods
