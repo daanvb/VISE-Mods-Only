@@ -105,9 +105,14 @@ launcher installer and does not replace VicePatch.dll or the game executable.
 No Kerosene, console, example mods, trainer UI, new auto-running scripts,
 VISE Manager desktop app/updater or launcher config is included. The new core skip_intro_videos setting defaults off; no trainer control pipe or
 generic row-action/state API is enabled. The stock full gameplay input lock
-is disabled; the menu only suppresses overlapping navigation controls while open. Frame-gen safe mode can now route
-third-party HUD drawing through the external menu overlay (requires matched
-core and menu). Stock core and optional plugins expose mod APIs
+is disabled, including the new global player-control native; the menu only
+suppresses overlapping navigation controls while open. Frame-gen safe mode
+can route third-party HUD and pause UI through the external menu overlay
+(requires matched core and menu). Native VISE Settings remains a core-config
+page, not a trainer; settings changes require user interaction. The shared
+Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey.
+Optional textures support replacement-only file views on compatible runners;
+the ZIP contains no textures or other game assets. Stock core and optional plugins expose mod APIs
 and may change game behavior when explicitly used by mods. Existing mods
 remain your responsibility. Offline CI tests passed; in-game validation
 is still required. Nothing is installed automatically.
