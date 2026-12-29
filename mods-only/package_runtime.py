@@ -83,9 +83,15 @@ patch discovery in optional vise-vfs is off by default; only opt in with
 [vfs] enable_xml_patches = true in your existing vise-vfs.ini if you want it.
 Invalid preset manifests or state (including package presets) block XML patch
 application until repaired. New package VFS assets also require an explicit
-[vfs] enable_package_assets = true. Optional vise-textures can discover .dgtex
+[vfs] enable_package_assets = true. New package byte-range overlays require a
+separate enable_byte_ranges = true under [vfs]; exact normalized full title
+paths only, no matching unrelated archives by suffix. An alternate runner
+path may therefore remain unmodified. Optional vise-textures can discover .dgtex
 files in active, validated mod packages; disable any package you do not intend
-to use. Existing loose texture mods still work.
+to use. Existing loose texture mods still work. Early Darner/Suspect Native
+cache-mode and kernelbase import hooking is disabled by default; if explicitly
+needed for enabled texture mods, set VISE_MODS_ONLY_NATIVE_TEXTURE_BRIDGE=1
+in the game process environment. Otherwise leave it unset.
 New automatic declarative modshop and timecycle startup changes are off by
 default. Opt in separately in vise.ini under [vise] only if desired:
 enable_declarative_modshop = true
@@ -111,6 +117,8 @@ can route third-party HUD and pause UI through the external menu overlay
 (requires matched core and menu). Native VISE Settings remains a core-config
 page, not a trainer; settings changes require user interaction. The shared
 Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey.
+Script/package watches keep safe serial fallback scanning when Windows native
+notifications are unavailable; edits may take several seconds to reload.
 Optional textures support replacement-only file views on compatible runners;
 the ZIP contains no textures or other game assets. Stock core and optional plugins expose mod APIs
 and may change game behavior when explicitly used by mods. Existing mods
