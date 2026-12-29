@@ -120,7 +120,7 @@ jobs:
       - name: Offline mod loader, script bridge and optional plugin tests
         run: >-
           ctest --test-dir build -C Release --output-on-failure --no-tests=error
-          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|storage|input|require_and_config|ui_kit|gameui_pages|gameui_atlas|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages|directory_watch|game_ui_map_points|png_export|modshop_and_durability|timecycle_weapon_tuning|story_script)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke|xml_patch|psin_transcoder|xml_preset|byte_ranges|stream_needs)|textures_(unit|standby|plugin_smoke|runtime_regression|readonly_iat|runner_files|native_bridge))$"
+          -R "^vise[.]offline[.](luau_ecosystem_(menu_owners|menu_bridge_and_libs|storage|input|require_and_config|ui_kit|gameui_pages|gameui_atlas|hot_reload|module_reload|settings_callbacks|phone_contacts|phone_home_apps|gameui_ownership|packages|directory_watch|game_ui_map_points|png_export|modshop_and_durability|timecycle_weapon_tuning|story_script)|mnk_(unit|plugin_smoke|xinput_bridge)|vfs_(unit|plugin_smoke|xml_patch|psin_transcoder|xml_preset|byte_ranges|stream_needs)|textures_(unit|standby|plugin_smoke|runtime_regression|readonly_iat|runner_files(_(tequila|darner|suspect))?|native_bridge))$"
       - name: Package standalone menu and matched runtime (explicit allowlist)
         env:
           UPSTREAM: ${{ needs.sync.outputs.upstream }}
