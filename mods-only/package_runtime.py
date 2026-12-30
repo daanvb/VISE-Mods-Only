@@ -85,8 +85,13 @@ Invalid preset manifests or state (including package presets) block XML patch
 application until repaired. New package VFS assets also require an explicit
 [vfs] enable_package_assets = true. New package byte-range overlays require a
 separate enable_byte_ranges = true under [vfs]; exact normalized full title
-paths only, no matching unrelated archives by suffix. An alternate runner
-path may therefore remain unmodified. Optional vise-textures can discover .dgtex
+paths only, no matching unrelated archives by suffix. To use an actual virtual
+game drive with DirectStorage after opting in, explicitly set process environment
+VISE_MODS_ONLY_VIRTUAL_GAME_DRIVE (e.g. G:) to that drive; it must not exist
+in Windows. Other paths remain stock. New package shared-table merges require
+a separate [vfs] enable_table_merge = true; they generate only a cache under
+mods/.vise_cache/tables. Disabled or absent contributions leave that cache
+untouched and unserved. Optional vise-textures can discover .dgtex
 files in active, validated mod packages; disable any package you do not intend
 to use. Existing loose texture mods still work. Early Darner/Suspect Native
 cache-mode and kernelbase import hooking is disabled by default; if explicitly
@@ -116,7 +121,10 @@ suppresses overlapping navigation controls while open. Frame-gen safe mode
 can route third-party HUD and pause UI through the external menu overlay
 (requires matched core and menu). Native VISE Settings remains a core-config
 page, not a trainer; settings changes require user interaction. The shared
-Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey.
+Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey. The shared Mods Hub controller shortcut is now RB +
+D-Pad Down. Built-in ON-by-default trainer toggle pins and automatic row
+dispatch are disabled. The opt-in external developer eval remains request
+scoped, with no resident developer VM or developer tick.
 Script/package watches keep safe serial fallback scanning when Windows native
 notifications are unavailable; edits may take several seconds to reload.
 Optional textures support replacement-only file views on compatible runners;
