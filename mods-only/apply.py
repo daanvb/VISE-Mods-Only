@@ -45,9 +45,7 @@ def apply(root):
                 filename == guarded or filename.startswith(guarded + "/") for guarded in REVIEWED):
             raise ValueError(f"Runtime substitution outside reviewed source: {filename}")
         path = root / filename
-        if path in changes:
-            raise ValueError(f"Duplicate patch path: {filename}")
-        content = path.read_text(encoding="utf-8")
+        content = changes[path] if path in changes else path.read_text(encoding="utf-8")
         for original, replacement in replacements.items():
             if content.count(original) != 1:
                 raise ValueError(f"Unexpected number of runtime anchor matches: {filename}")

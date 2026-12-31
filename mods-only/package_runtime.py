@@ -37,6 +37,7 @@ def package(upstream, build, dist, upstream_sha, overlay_sha):
         "optional/loader/xinput1_4.dll": "adapters/xinput1_4/Release/xinput1_4.dll",
         "optional/plugins/vise-mnk.asi": "plugins/vise-mnk/Release/vise-mnk.asi",
         "optional/plugins/vise-vfs.asi": "plugins/vise-vfs/Release/vise-vfs.asi",
+        "optional/plugins/vise_table_merge.dll": "plugins/vise-vfs/Release/vise_table_merge.dll",
         "optional/plugins/vise-textures.asi": "plugins/vise-textures/Release/vise-textures.asi",
     }
     for dest, source in native_outputs.items():
@@ -90,8 +91,10 @@ game drive with DirectStorage after opting in, explicitly set process environmen
 VISE_MODS_ONLY_VIRTUAL_GAME_DRIVE (e.g. G:) to that drive; it must not exist
 in Windows. Other paths remain stock. New package shared-table merges require
 a separate [vfs] enable_table_merge = true; they generate only a cache under
-mods/.vise_cache/tables. Disabled or absent contributions leave that cache
-untouched and unserved. Optional vise-textures can discover .dgtex
+mods/.vise_cache/tables and mods/.vise_cache/table-paths. Copy the matched
+vise_table_merge.dll next to vise-vfs.asi if updating VFS. Disabled or absent
+contributions leave both caches untouched and unserved; unexpected cache files
+block serving. New .like sidecars are only used with installed model mods. Optional vise-textures can discover .dgtex
 files in active, validated mod packages; disable any package you do not intend
 to use. Existing loose texture mods still work. Early Darner/Suspect Native
 cache-mode and kernelbase import hooking is disabled by default; if explicitly
@@ -122,8 +125,11 @@ can route third-party HUD and pause UI through the external menu overlay
 (requires matched core and menu). Native VISE Settings remains a core-config
 page, not a trainer; settings changes require user interaction. The shared
 Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey. The shared Mods Hub controller shortcut is now RB +
-D-Pad Down. Built-in ON-by-default trainer toggle pins and automatic row
-dispatch are disabled. The opt-in external developer eval remains request
+D-Pad Down. Stock trainer OFF/ON/SAVE startup controls, persisted settings and automatic
+row dispatch are disabled, including in extension rows. Third-party extensions
+retain their own native/Luau controls and storage. The new unproven GPU
+in-place texture hook and first-chance exception logging callback are not
+enabled; existing dictionary replacement remains available. The opt-in external developer eval remains request
 scoped, with no resident developer VM or developer tick.
 Script/package watches keep safe serial fallback scanning when Windows native
 notifications are unavailable; edits may take several seconds to reload.
