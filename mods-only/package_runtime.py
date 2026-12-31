@@ -123,7 +123,9 @@ is disabled, including the new global player-control native; the menu only
 suppresses overlapping navigation controls while open. Frame-gen safe mode
 can route third-party HUD and pause UI through the external menu overlay
 (requires matched core and menu). Native VISE Settings remains a core-config
-page, not a trainer; settings changes require user interaction. The shared
+page, not a trainer; settings changes require user interaction. VISE Core no
+longer contacts GitHub to check upgrades; it may read an existing local version
+hint, but this archive does not include one. The shared
 Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey. The shared Mods Hub controller shortcut is now RB +
 D-Pad Down. Stock trainer OFF/ON/SAVE startup controls, persisted settings and automatic
 row dispatch are disabled, including in extension rows. Third-party extensions
