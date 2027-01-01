@@ -1,7 +1,7 @@
 {
   "plugins/vise-menu/CMakeLists.txt": "e34fc0d4eaa635074f3e4db8ba3cc4d420cf9ae2",
   "plugins/vise-menu/src": "c38da2cfefd7801a99dc90d907cfcb3ee25fd2b5",
-  "plugins/vise-menu/tests": "f23b18dec0e4ff91d37a82f97e3d0868fceac3d3",
+  "plugins/vise-menu/tests": "93c8bad311482b89b653ac466dfcffa8ed57529e",
   "plugins/scarlett_image.cpp": "4a37af388cb452e38fed2af97127d9bc5b163d29",
   "plugins/scarlett_image.hpp": "a44fe62e7b7ab283e2ee9aa42a473a3493a74a03",
   "core/src/dx12_imgui_overlay.cpp": "329f842e900eaf96ac12966d5ff8a8ea256c0b13",
