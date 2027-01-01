@@ -24,7 +24,8 @@
     "std::vector<std::string> Trainer::saved_toggle_rows() const {": "    return {};",
     "std::optional<StartupToggle> Trainer::startup_toggle(std::string_view row_id) const {": "    (void)row_id;\n    return std::nullopt;",
     "bool Trainer::read_saved_toggle(const std::string& row_id) {": "    (void)row_id;\n    return false;",
-    "void Trainer::reset_settings_to_defaults() {": "    // Never write or apply stock trainer settings."
+    "void Trainer::reset_settings_to_defaults() {": "    // Never write or apply stock trainer settings.",
+    "Trainer::Trainer() : runtime_ext_(std::make_unique<TrainerRuntimeExt>()) {": "    // No trainer background I/O, capture-worker binding, studio curtain or Kerosene probing."
   },
   "plugin_entry.cpp": {
     "void handle_row_key_capture(PluginRuntime& rt) {": "    (void)rt;",

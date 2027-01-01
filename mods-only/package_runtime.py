@@ -94,7 +94,10 @@ a separate [vfs] enable_table_merge = true; they generate only a cache under
 mods/.vise_cache/tables and mods/.vise_cache/table-paths. Copy the matched
 vise_table_merge.dll next to vise-vfs.asi if updating VFS. Disabled or absent
 contributions leave both caches untouched and unserved; unexpected cache files
-block serving. New .like sidecars are only used with installed model mods. Optional vise-textures can discover .dgtex
+block serving. The new archive-copy/stock-entry alias feature (entries/entries.json)
+is deliberately unavailable even when enabled in an old config; the v2 helper
+ABI handles shared tables only. Existing opt-in shared tables and loose mod
+assets remain supported. New .like sidecars are only used with installed model mods. Optional vise-textures can discover .dgtex
 files in active, validated mod packages; disable any package you do not intend
 to use. Existing loose texture mods still work. Early Darner/Suspect Native
 cache-mode and kernelbase import hooking is disabled by default; if explicitly
@@ -128,10 +131,14 @@ longer contacts GitHub to check upgrades; it may read an existing local version
 hint, but this archive does not include one. The shared
 Luau UI kit supports a [luau] mods_key value (default F7), not a trainer hotkey. The shared Mods Hub controller shortcut is now RB +
 D-Pad Down. Stock trainer OFF/ON/SAVE startup controls, persisted settings and automatic
-row dispatch are disabled, including in extension rows. Third-party extensions
+row dispatch are disabled, including in extension rows. Stock studio capture,
+its spawns, world changes, curtain and full input capture are disabled. Existing
+menu controller navigation and renderer fixes remain; gamepad shortcut preference
+is a menu toggle only. Third-party extensions
 retain their own native/Luau controls and storage. The new unproven GPU
 in-place texture hook and first-chance exception logging callback are not
-enabled; existing dictionary replacement remains available. The opt-in external developer eval remains request
+enabled; existing dictionary replacement remains available. Native memory access
+keeps fresh read/write protection checks rather than stale cached permissions. The opt-in external developer eval remains request
 scoped, with no resident developer VM or developer tick.
 Script/package watches keep safe serial fallback scanning when Windows native
 notifications are unavailable; edits may take several seconds to reload.
