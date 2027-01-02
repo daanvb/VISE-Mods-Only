@@ -71,7 +71,7 @@
     "        start_state_cycle_ = std::move(cycle);\n        start_state_of_ = std::move(state);": "        (void)cycle;\n        (void)state;\n        start_state_cycle_ = {};\n        start_state_of_ = {};"
   },
   "plugins/vise-menu/tests/portable_logic_tests.cpp": {
-    "    CHECK(upgraded_f4.ui.lock_game_input && MenuSettings{}.lock_game_input);": "    CHECK(!upgraded_f4.ui.lock_game_input && !MenuSettings{}.lock_game_input);"
+    "    CHECK(upgraded_f4.ui.lock_game_input && MenuSettings{}.lock_game_input);": "    CHECK(!upgraded_f4.ui.lock_game_input && !MenuSettings{}.lock_game_input);\n    {\n        ScopedTempDir shortcuts(\"menu_toggle\");\n        const auto module = shortcuts.path / \"vise-menu.asi\";\n        const auto default_keys = menu_toggle_keys(MenuSettings{}.toggle_vk, kerosene_asi_beside_module(module));\n        CHECK(default_keys[0] == 0x2D && default_keys[1] == 0x73);\n        CHECK(std::ofstream(shortcuts.path / \"Kerosene.asi\", std::ios::binary) << \"synthetic marker\");\n        const auto conflict_keys = menu_toggle_keys(MenuSettings{}.toggle_vk, kerosene_asi_beside_module(module));\n        CHECK(conflict_keys[0] == 0x2D && conflict_keys[1] == 0x2D);\n        const auto chosen_f4 = menu_toggle_keys(upgraded_f4.ui.toggle_vk, true);\n        CHECK(chosen_f4[0] == 0x73 && chosen_f4[1] == 0x2D);\n    }"
   },
   "core/include/vise/core_config.hpp": {
     "    bool enable_save_blob = true;": "    bool enable_save_blob = true;\n    // New automatic declarative modification scans require explicit opt-in.\n    bool enable_declarative_modshop = false;\n    bool enable_declarative_timecycle = false;"

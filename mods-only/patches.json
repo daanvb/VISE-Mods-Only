@@ -25,7 +25,7 @@
     "std::optional<StartupToggle> Trainer::startup_toggle(std::string_view row_id) const {": "    (void)row_id;\n    return std::nullopt;",
     "bool Trainer::read_saved_toggle(const std::string& row_id) {": "    (void)row_id;\n    return false;",
     "void Trainer::reset_settings_to_defaults() {": "    // Never write or apply stock trainer settings.",
-    "Trainer::Trainer() : runtime_ext_(std::make_unique<TrainerRuntimeExt>()) {": "    // No trainer background I/O, capture-worker binding, studio curtain or Kerosene probing."
+    "Trainer::Trainer() : runtime_ext_(std::make_unique<TrainerRuntimeExt>()) {": "    // Only check for a sibling file to avoid an F4 shortcut conflict; never load Kerosene.\n    // No trainer background I/O, capture-worker binding or studio curtain.\n    probe_menu_toggle_kerosene_asi();"
   },
   "plugin_entry.cpp": {
     "void handle_row_key_capture(PluginRuntime& rt) {": "    (void)rt;",

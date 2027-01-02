@@ -8,7 +8,7 @@ Unofficial, MIT-licensed fork of [letilav0/VISE](https://github.com/letilav0/VIS
 
 - Luau Scripts: enable, disable and hot-reload installed scripts.
 - Extensions & Custom Menus: native extension API and Luau JSON menu bridge (for mods such as Living Leonida Traffic).
-- Existing menu toggle key/controller and ordinary menu input capture.
+- Existing menu toggle key/controller and ordinary menu input capture. The default is Insert or F4 when no sibling `Kerosene.asi` is present; otherwise Insert avoids a shortcut collision. To explicitly select F4 (and retain Insert), set `ui.toggle_vk` to `115` in `vise-menu-settings.json`.
 
 ## What is disabled
 
